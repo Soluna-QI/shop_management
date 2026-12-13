@@ -5,6 +5,7 @@ and raises ShopValidationError on invalid input.
 """
 
 from __future__ import annotations
+
 import math
 
 from models.dto import TransactionItemCreateDTO
