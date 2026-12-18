@@ -22,8 +22,12 @@ def list_items(
     # TODO: Call service.list_items(
     #     quantity=quantity, min_quantity=min_quantity, max_quantity=max_quantity
     # )
-    _ = (quantity, min_quantity, max_quantity, service)
-    raise NotImplementedError("TODO: implement GET /items")
+
+    return service.list_items(quantity = quantity, 
+                              min_quantity = min_quantity, 
+                              max_quantity = max_quantity
+                              )
+    # raise NotImplementedError("TODO: implement GET /items")
 
 
 @router.get("/{item_id}", response_model=ItemDTO, status_code=status.HTTP_200_OK)
@@ -33,8 +37,9 @@ def get_item(
 ) -> ItemDTO:
     """Retrieve a single product by id."""
     # TODO: Return service.get_item(item_id)
-    _ = (item_id, service)
-    raise NotImplementedError("TODO: implement GET /items/{item_id}")
+
+    return service.get_item(item_id = item_id)
+    # raise NotImplementedError("TODO: implement GET /items/{item_id}")
 
 
 @router.post("", response_model=ItemDTO, status_code=status.HTTP_201_CREATED)
@@ -44,8 +49,9 @@ def create_item(
 ) -> ItemDTO:
     """Add a new product to inventory."""
     # TODO: Return service.create_item(payload)
-    _ = (payload, service)
-    raise NotImplementedError("TODO: implement POST /items")
+
+    return service.create_item(payload = payload)
+    # raise NotImplementedError("TODO: implement POST /items")
 
 
 @router.put("/{item_id}", response_model=ItemDTO, status_code=status.HTTP_200_OK)
@@ -56,8 +62,9 @@ def update_item(
 ) -> ItemDTO:
     """Update an existing product in inventory."""
     # TODO: Return service.update_item(item_id, payload)
-    _ = (item_id, payload, service)
-    raise NotImplementedError("TODO: implement PUT /items/{item_id}")
+
+    return service.update_item(item_id = item_id, payload = payload)
+    # raise NotImplementedError("TODO: implement PUT /items/{item_id}")
 
 
 @router.delete("/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -68,5 +75,7 @@ def delete_item(
     """Delete a product from inventory."""
     # TODO: Call service.delete_item(item_id) and return
     #       Response(status_code=status.HTTP_204_NO_CONTENT)
-    _ = (item_id, service)
-    raise NotImplementedError("TODO: implement DELETE /items/{item_id}")
+
+    service.delete_item(item_id = item_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+    # raise NotImplementedError("TODO: implement DELETE /items/{item_id}")

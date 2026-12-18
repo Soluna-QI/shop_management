@@ -18,8 +18,9 @@ def list_transactions(
 ) -> list[TransactionDTO]:
     """List all transactions with optional cancellation status filter."""
     # TODO: Return service.list_transactions(canceled=canceled)
-    _ = (canceled, service)
-    raise NotImplementedError("TODO: implement GET /transactions")
+
+    return service.list_transactions(canceled = canceled)
+    # raise NotImplementedError("TODO: implement GET /transactions")
 
 
 @router.get("/{transaction_id}", response_model=TransactionDTO, status_code=status.HTTP_200_OK)
@@ -29,8 +30,9 @@ def get_transaction(
 ) -> TransactionDTO:
     """Retrieve a specific transaction by id."""
     # TODO: Return service.get_transaction(transaction_id)
-    _ = (transaction_id, service)
-    raise NotImplementedError("TODO: implement GET /transactions/{transaction_id}")
+
+    return service.get_transaction(transaction_id = transaction_id)
+    # raise NotImplementedError("TODO: implement GET /transactions/{transaction_id}")
 
 
 @router.post("", response_model=TransactionDTO, status_code=status.HTTP_201_CREATED)
@@ -40,8 +42,9 @@ def create_transaction(
 ) -> TransactionDTO:
     """Record a new sale transaction."""
     # TODO: Return service.create_transaction(payload)
-    _ = (payload, service)
-    raise NotImplementedError("TODO: implement POST /transactions")
+
+    return service.create_transaction(payload = payload)
+    # raise NotImplementedError("TODO: implement POST /transactions")
 
 
 @router.post(
@@ -55,5 +58,6 @@ def cancel_transaction(
 ) -> TransactionDTO:
     """Mark a transaction as canceled/refunded (returns 409 if already canceled)."""
     # TODO: Return service.cancel_transaction(transaction_id)
-    _ = (transaction_id, service)
-    raise NotImplementedError("TODO: implement POST /transactions/{transaction_id}/cancellation")
+
+    return service.cancel_transaction(transaction_id = transaction_id)
+    # raise NotImplementedError("TODO: implement POST /transactions/{transaction_id}/cancellation")

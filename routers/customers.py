@@ -19,8 +19,10 @@ def list_customers(
 ) -> list[CustomerDTO]:
     """List all customers with optional name or email filters."""
     # TODO: Return service.list_customers(name=name, email=email)
-    _ = (name, email, service)
-    raise NotImplementedError("TODO: implement GET /customers")
+
+
+    return service.list_customers(name=name, email=email)
+    # raise NotImplementedError("TODO: implement GET /customers")
 
 
 @router.get("/{customer_id}", response_model=CustomerDTO, status_code=status.HTTP_200_OK)
@@ -30,8 +32,10 @@ def get_customer(
 ) -> CustomerDTO:
     """Retrieve a specific customer by id."""
     # TODO: Return service.get_customer(customer_id)
-    _ = (customer_id, service)
-    raise NotImplementedError("TODO: implement GET /customers/{customer_id}")
+
+
+    return service.get_customer(customer_id = customer_id)
+    # raise NotImplementedError("TODO: implement GET /customers/{customer_id}")
 
 
 @router.post("", response_model=CustomerDTO, status_code=status.HTTP_201_CREATED)
@@ -41,8 +45,9 @@ def create_customer(
 ) -> CustomerDTO:
     """Add a new customer."""
     # TODO: Return service.create_customer(payload)
-    _ = (payload, service)
-    raise NotImplementedError("TODO: implement POST /customers")
+
+    return service.create_customer(payload = payload)
+    # raise NotImplementedError("TODO: implement POST /customers")
 
 
 @router.put("/{customer_id}", response_model=CustomerDTO, status_code=status.HTTP_200_OK)
@@ -53,5 +58,6 @@ def update_customer(
 ) -> CustomerDTO:
     """Update an existing customer."""
     # TODO: Return service.update_customer(customer_id, payload)
-    _ = (customer_id, payload, service)
-    raise NotImplementedError("TODO: implement PUT /customers/{customer_id}")
+
+    return service.update_customer(customer_id = customer_id, payload = payload)
+    # raise NotImplementedError("TODO: implement PUT /customers/{customer_id}")
