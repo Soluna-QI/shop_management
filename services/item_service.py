@@ -62,8 +62,15 @@ class ItemService:
         """List all products with optional quantity-in-stock filters."""
         # TODO: Validate filter range and call self.item_dao.list_all(...).
 
-        validated_quantity, validated_min_quantity, validated_max_quantity = validators.validate_stock_filter_range(quantity, min_quantity, max_quantity)
-        return self.item_dao.list_all(quantity = validated_quantity, min_quantity = validated_min_quantity, max_quantity = validated_max_quantity)
+        validated_quantity, validated_min_quantity, validated_max_quantity = (
+            validators.validate_stock_filter_range(
+                quantity, min_quantity, max_quantity
+            )
+        )
+        return self.item_dao.list_all(quantity = validated_quantity, 
+                                      min_quantity = validated_min_quantity, 
+                                      max_quantity = validated_max_quantity
+                                      )
 
         # raise NotImplementedError("TODO: implement ItemService.list_items")
 
@@ -77,7 +84,7 @@ class ItemService:
         if payload.id is not None:
             payload_id = validators.validate_identifier(payload.id, 'id')
             if payload_id != validated_id:
-                raise ShopValidationError(f'Item id in payload must match item_id')
+                raise ShopValidationError('Item id in payload must match item_id')
 
         new_name = validators.validate_non_empty_text(payload.name, 'name')
         new_price = validators.validate_positive_price(payload.price, 'price')
@@ -92,7 +99,7 @@ class ItemService:
         )
 
         if updated is  None:
-            raise ResourceNotFoundError(f'no an existing product record')
+            raise ResourceNotFoundError('no an existing product record')
         return updated
 
         # raise NotImplementedError("TODO: implement ItemService.update_item")

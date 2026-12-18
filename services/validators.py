@@ -88,9 +88,8 @@ def validate_stock_filter_range(
     if max_quantity is not None:
         max_quantity = validate_non_negative_quantity(max_quantity, "max_quantity")
 
-    if min_quantity is not None and max_quantity is not None:
-        if min_quantity > max_quantity:
-            raise ShopValidationError("min_quantity must not be greater than max_quantity")
+    if min_quantity is not None and max_quantity is not None and min_quantity > max_quantity:
+        raise ShopValidationError("min_quantity must not be greater than max_quantity")
 
     return (quantity, min_quantity, max_quantity)
 
