@@ -18,11 +18,7 @@ def list_customers(
     service: CustomerService = Depends(get_customer_service),  # noqa: B008
 ) -> list[CustomerDTO]:
     """List all customers with optional name or email filters."""
-    # TODO: Return service.list_customers(name=name, email=email)
-
-
     return service.list_customers(name=name, email=email)
-    # raise NotImplementedError("TODO: implement GET /customers")
 
 
 @router.get("/{customer_id}", response_model=CustomerDTO, status_code=status.HTTP_200_OK)
@@ -31,11 +27,7 @@ def get_customer(
     service: CustomerService = Depends(get_customer_service),  # noqa: B008
 ) -> CustomerDTO:
     """Retrieve a specific customer by id."""
-    # TODO: Return service.get_customer(customer_id)
-
-
     return service.get_customer(customer_id = customer_id)
-    # raise NotImplementedError("TODO: implement GET /customers/{customer_id}")
 
 
 @router.post("", response_model=CustomerDTO, status_code=status.HTTP_201_CREATED)
@@ -44,10 +36,7 @@ def create_customer(
     service: CustomerService = Depends(get_customer_service),  # noqa: B008
 ) -> CustomerDTO:
     """Add a new customer."""
-    # TODO: Return service.create_customer(payload)
-
     return service.create_customer(payload = payload)
-    # raise NotImplementedError("TODO: implement POST /customers")
 
 
 @router.put("/{customer_id}", response_model=CustomerDTO, status_code=status.HTTP_200_OK)
@@ -57,7 +46,4 @@ def update_customer(
     service: CustomerService = Depends(get_customer_service),  # noqa: B008
 ) -> CustomerDTO:
     """Update an existing customer."""
-    # TODO: Return service.update_customer(customer_id, payload)
-
     return service.update_customer(customer_id = customer_id, payload = payload)
-    # raise NotImplementedError("TODO: implement PUT /customers/{customer_id}")

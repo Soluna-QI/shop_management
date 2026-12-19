@@ -1,8 +1,4 @@
-"""Input validation helpers for products, customers, and transactions.
-
-Implement each validator so it returns the normalized value on success
-and raises ShopValidationError on invalid input.
-"""
+"""Input validation helpers for products, customers, and transactions."""
 
 from __future__ import annotations
 
@@ -14,7 +10,6 @@ from services.exceptions import ShopValidationError
 
 def validate_non_empty_text(value: str, field_name: str) -> str:
     """Validate that a string is not empty or whitespace-only and return stripped text."""
-    # Example starter validator (already implemented as a reference):
     stripped = value.strip()
     if not stripped:
         raise ShopValidationError(f"{field_name} must not be empty")
@@ -23,8 +18,6 @@ def validate_non_empty_text(value: str, field_name: str) -> str:
 
 def validate_identifier(value: str, field_name: str = "id") -> str:
     """Validate a custom or path identifier (non-empty, stripped, no '/')."""
-    # TODO: Check non-empty text and disallow '/' so URL routing cannot break.
-
     stripped = validate_non_empty_text(value, field_name)
     if '/' in stripped:
         raise ShopValidationError(f"{field_name} must not contain '/'")
@@ -34,8 +27,6 @@ def validate_identifier(value: str, field_name: str = "id") -> str:
 
 def validate_positive_price(value: float, field_name: str = "price") -> float:
     """Validate that a monetary price is finite and strictly greater than zero."""
-    # TODO: Reject NaN/Inf/bool and values <= 0, raising ShopValidationError.
-
     if not isinstance(value, (int, float)) or not math.isfinite(value):
         raise ShopValidationError(f"{field_name} must be a finite number")
 
@@ -46,8 +37,6 @@ def validate_positive_price(value: float, field_name: str = "price") -> float:
 
 def validate_non_negative_quantity(value: int, field_name: str = "quantity") -> int:
     """Validate that stock quantity is an integer >= 0."""
-    # TODO: Reject bool and values < 0, raising ShopValidationError.
-    
     if not isinstance(value, int):
         raise ShopValidationError(f"{field_name} must be an integer")
 
@@ -59,8 +48,6 @@ def validate_non_negative_quantity(value: int, field_name: str = "quantity") -> 
 
 def validate_positive_quantity(value: int, field_name: str = "quantity") -> int:
     """Validate that sold quantity is an integer > 0."""
-    # TODO: Reject bool and values <= 0, raising ShopValidationError.
-    
     if not isinstance(value, int):
         raise ShopValidationError(f"{field_name} must be an integer")
 
@@ -77,8 +64,6 @@ def validate_stock_filter_range(
     max_quantity: int | None,
 ) -> tuple[int | None, int | None, int | None]:
     """Validate optional inventory filter parameters."""
-    # TODO: Validate non-negative values and ensure min_quantity <= max_quantity.
-    
     if quantity is not None:
         quantity = validate_non_negative_quantity(quantity, "quantity")
 
@@ -96,7 +81,6 @@ def validate_stock_filter_range(
 
 def validate_email(value: str) -> str:
     """Validate and normalize a customer email address."""
-    # TODO: Strip whitespace and validate email format; raise ShopValidationError if invalid.
     if not isinstance(value, str):
         raise ShopValidationError("Email must be a string")
 
@@ -107,7 +91,6 @@ def validate_email(value: str) -> str:
 
 def validate_phone_number(value: str) -> str:
     """Validate a customer phone number."""
-    # TODO: Strip whitespace and check allowed phone characters / digit count.
     if not isinstance(value, str):
         raise ShopValidationError("Phone number must be a string")
 
@@ -130,8 +113,6 @@ def validate_transaction_items(
     items: list[TransactionItemCreateDTO],
 ) -> list[TransactionItemCreateDTO]:
     """Validate line items in a new sale transaction."""
-    # TODO: Ensure items is non-empty and validate itemId, quantity (> 0), salePrice (> 0).
-
     if not items:
         raise ShopValidationError("Transaction must be non-empty")
 
