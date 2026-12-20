@@ -47,7 +47,7 @@ class TransactionService:
             amount += Decimal(str(item.salePrice)) * item.quantity
             new_items.append(
                 TransactionItemDTO(
-                    id=item.itemId,
+                    itemId=item.itemId,
                     quantity=item.quantity,
                     salePrice=item.salePrice,
                 )

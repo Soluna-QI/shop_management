@@ -63,7 +63,7 @@ class TransactionCreateDTO(BaseModel):
 class TransactionItemDTO(BaseModel):
     """Output DTO for a line item in a recorded transaction."""
 
-    id: str
+    itemId: str
     quantity: int
     salePrice: float
 

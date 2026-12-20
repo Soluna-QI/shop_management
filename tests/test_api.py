@@ -113,6 +113,11 @@ def test_customers_workflow(client: SimpleTestClient) -> None:
     assert get_resp.json()["name"] == "Alice Smith"
 
     assert client.get("/customers/missing").status_code == 404
+    missing_put = client.put(
+        "/customers/missing",
+        json={"name": "Missing", "email": "missing@example.com", "phoneNumber": "123"},
+    )
+    assert missing_put.status_code == 404
 
     by_name = client.get("/customers", params={"name": "alice"})
     assert by_name.status_code == 200
@@ -150,16 +155,18 @@ def test_transactions_workflow(client: SimpleTestClient) -> None:
     )
     customer_id = customer_resp.json()["id"]
 
+    tx_items = [{"itemId": "p1", "quantity": 2, "salePrice": 900.0}]
     tx_resp = client.post(
         "/transactions",
         json={
             "customerId": customer_id,
-            "items": [{"itemId": "p1", "quantity": 2, "salePrice": 900.0}],
+            "items": tx_items,
         },
     )
     assert tx_resp.status_code == 201
     tx = tx_resp.json()
     tx_id = tx["id"]
+    assert tx["items"] == tx_items
     assert tx["totalAmount"] == 1800.0
     assert tx["canceled"] is False
 

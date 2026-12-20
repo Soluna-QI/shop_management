@@ -197,7 +197,7 @@ class TransactionDAO:
             tx_id = str(item_row["transaction_id"])
             grouped_items[tx_id].append(
                 TransactionItemDTO(
-                    id=str(item_row["item_id"]),
+                    itemId=str(item_row["item_id"]),
                     quantity=int(item_row["quantity"]),
                     salePrice=float(item_row["sale_price"]),
                 )
@@ -265,7 +265,7 @@ class TransactionDAO:
                 INSERT INTO transaction_items (transaction_id, item_id, quantity, sale_price)
                 VALUES (?, ?, ?, ?)
                 """,
-                [(transaction_id, item.id, item.quantity, item.salePrice) for item in items],
+                [(transaction_id, item.itemId, item.quantity, item.salePrice) for item in items],
             )
 
         return TransactionDTO(

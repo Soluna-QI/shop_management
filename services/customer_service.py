@@ -61,6 +61,9 @@ class CustomerService:
     def update_customer(self, customer_id: str, payload: CustomerUpdateDTO) -> CustomerDTO:
         """Update an existing customer's details."""
         validated_id = validators.validate_identifier(customer_id, "id")
+        if self.customer_dao.get_by_id(validated_id) is None:
+            raise ResourceNotFoundError(f"Customer {validated_id} not found")
+
         validated_name = validators.validate_non_empty_text(payload.name, "name")
         validated_email = validators.validate_email(payload.email)
         validated_phoneNumber = validators.validate_phone_number(payload.phoneNumber)
