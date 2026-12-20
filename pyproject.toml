@@ -23,9 +23,6 @@ pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.pyright]
-pythonVersion = "3.12"
-venvPath = "."
-venv = ".venv"
 exclude = [".venv", "**/__pycache__"]
 typeCheckingMode = "standard"
 

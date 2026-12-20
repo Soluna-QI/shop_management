@@ -7,11 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from mcp import create_mcp_server
-
 
 def test_mcp_server_registers_example_tool(tmp_path: Path) -> None:
     """Smoke test: verify FastMCP server initializes and exposes list_items."""
+    pytest.importorskip("fastmcp")
+    from mcp import create_mcp_server
+
     server = create_mcp_server(database_path=str(tmp_path / "mcp_shop.sqlite3"))
     tools = asyncio.run(server.list_tools())
     tool_names = {tool.name for tool in tools}

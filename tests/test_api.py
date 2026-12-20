@@ -4,12 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from fastapi.testclient import TestClient
-
 from app import create_app
+from tests.conftest import SimpleTestClient
 
 
-def test_openapi_schema_loads(client: TestClient) -> None:
+def test_openapi_schema_loads(client: SimpleTestClient) -> None:
     """Smoke test: verify FastAPI app starts cleanly and exposes OpenAPI docs."""
     response = client.get("/openapi.json")
     assert response.status_code == 200
@@ -19,7 +18,7 @@ def test_openapi_schema_loads(client: TestClient) -> None:
     assert "/customers" in paths
 
 
-def test_items_workflow(client: TestClient) -> None:
+def test_items_workflow(client: SimpleTestClient) -> None:
     """Verify full items CRUD, filtering, and error status codes."""
     resp = client.post(
         "/items",
@@ -94,7 +93,7 @@ def test_items_workflow(client: TestClient) -> None:
     assert del_again.status_code == 404
 
 
-def test_customers_workflow(client: TestClient) -> None:
+def test_customers_workflow(client: SimpleTestClient) -> None:
     """Verify customers create, get, list filtering, and update."""
     resp = client.post(
         "/customers",
@@ -141,7 +140,7 @@ def test_customers_workflow(client: TestClient) -> None:
     assert bad_resp.status_code == 400
 
 
-def test_transactions_workflow(client: TestClient) -> None:
+def test_transactions_workflow(client: SimpleTestClient) -> None:
     """Verify transaction create, get, list, cancel, 409 conflict, and 405."""
     client.post("/items", json={"id": "p1", "name": "Laptop", "price": 1000.0, "quantity": 5})
 
@@ -213,7 +212,7 @@ def test_internal_server_error(tmp_path: Path) -> None:
     def raise_error() -> None:
         raise RuntimeError("secret error info")
 
-    with TestClient(test_app, raise_server_exceptions=False) as err_client:
+    with SimpleTestClient(test_app, raise_server_exceptions=False) as err_client:
         resp = err_client.get("/test-error")
 
     assert resp.status_code == 500
