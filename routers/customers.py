@@ -27,7 +27,7 @@ def get_customer(
     service: CustomerService = Depends(get_customer_service),  # noqa: B008
 ) -> CustomerDTO:
     """Retrieve a specific customer by id."""
-    return service.get_customer(customer_id = customer_id)
+    return service.get_customer(customer_id=customer_id)
 
 
 @router.post("", response_model=CustomerDTO, status_code=status.HTTP_201_CREATED)
@@ -36,7 +36,7 @@ def create_customer(
     service: CustomerService = Depends(get_customer_service),  # noqa: B008
 ) -> CustomerDTO:
     """Add a new customer."""
-    return service.create_customer(payload = payload)
+    return service.create_customer(payload=payload)
 
 
 @router.put("/{customer_id}", response_model=CustomerDTO, status_code=status.HTTP_200_OK)
@@ -46,4 +46,4 @@ def update_customer(
     service: CustomerService = Depends(get_customer_service),  # noqa: B008
 ) -> CustomerDTO:
     """Update an existing customer."""
-    return service.update_customer(customer_id = customer_id, payload = payload)
+    return service.update_customer(customer_id=customer_id, payload=payload)

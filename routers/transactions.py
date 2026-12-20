@@ -17,7 +17,7 @@ def list_transactions(
     service: TransactionService = Depends(get_transaction_service),  # noqa: B008
 ) -> list[TransactionDTO]:
     """List all transactions with optional cancellation status filter."""
-    return service.list_transactions(canceled = canceled)
+    return service.list_transactions(canceled=canceled)
 
 
 @router.get("/{transaction_id}", response_model=TransactionDTO, status_code=status.HTTP_200_OK)
@@ -26,7 +26,7 @@ def get_transaction(
     service: TransactionService = Depends(get_transaction_service),  # noqa: B008
 ) -> TransactionDTO:
     """Retrieve a specific transaction by id."""
-    return service.get_transaction(transaction_id = transaction_id)
+    return service.get_transaction(transaction_id=transaction_id)
 
 
 @router.post("", response_model=TransactionDTO, status_code=status.HTTP_201_CREATED)
@@ -35,7 +35,7 @@ def create_transaction(
     service: TransactionService = Depends(get_transaction_service),  # noqa: B008
 ) -> TransactionDTO:
     """Record a new sale transaction."""
-    return service.create_transaction(payload = payload)
+    return service.create_transaction(payload=payload)
 
 
 @router.post(
@@ -48,4 +48,4 @@ def cancel_transaction(
     service: TransactionService = Depends(get_transaction_service),  # noqa: B008
 ) -> TransactionDTO:
     """Mark a transaction as canceled/refunded (returns 409 if already canceled)."""
-    return service.cancel_transaction(transaction_id = transaction_id)
+    return service.cancel_transaction(transaction_id=transaction_id)

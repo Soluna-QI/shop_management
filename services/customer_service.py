@@ -18,17 +18,17 @@ class CustomerService:
 
     def create_customer(self, payload: CustomerCreateDTO) -> CustomerDTO:
         """Register a new customer with an auto-generated id."""
-        validated_name = validators.validate_non_empty_text(payload.name, 'name')
+        validated_name = validators.validate_non_empty_text(payload.name, "name")
         validated_email = validators.validate_email(payload.email)
         validated_phoneNumber = validators.validate_phone_number(payload.phoneNumber)
         new_id = str(uuid.uuid4())
 
         created = self.customer_dao.create(
             CustomerDTO(
-                id = new_id,
-                name = validated_name,
-                email = validated_email,
-                phoneNumber = validated_phoneNumber 
+                id=new_id,
+                name=validated_name,
+                email=validated_email,
+                phoneNumber=validated_phoneNumber,
             )
         )
 
@@ -36,11 +36,11 @@ class CustomerService:
 
     def get_customer(self, customer_id: str) -> CustomerDTO:
         """Retrieve a customer by id or raise ResourceNotFoundError."""
-        validated_id = validators.validate_identifier(customer_id, 'id')
+        validated_id = validators.validate_identifier(customer_id, "id")
         fetched = self.customer_dao.get_by_id(validated_id)
 
         if fetched is None:
-            raise ResourceNotFoundError(f'Customer {validated_id} not found')
+            raise ResourceNotFoundError(f"Customer {validated_id} not found")
 
         return fetched
 
@@ -54,28 +54,27 @@ class CustomerService:
         normalized_name = name.strip() if name is not None else None
         normalized_email = email.strip().lower() if email is not None else None
 
-        listed = self.customer_dao.list_all(name = normalized_name,
-                                            email = normalized_email)
+        listed = self.customer_dao.list_all(name=normalized_name, email=normalized_email)
 
         return listed
 
     def update_customer(self, customer_id: str, payload: CustomerUpdateDTO) -> CustomerDTO:
         """Update an existing customer's details."""
-        validated_id = validators.validate_identifier(customer_id, 'id')
-        validated_name = validators.validate_non_empty_text(payload.name, 'name')
+        validated_id = validators.validate_identifier(customer_id, "id")
+        validated_name = validators.validate_non_empty_text(payload.name, "name")
         validated_email = validators.validate_email(payload.email)
         validated_phoneNumber = validators.validate_phone_number(payload.phoneNumber)
 
         updated = self.customer_dao.update(
             CustomerDTO(
-                id = validated_id,
-                name = validated_name,
-                email = validated_email,
-                phoneNumber = validated_phoneNumber
+                id=validated_id,
+                name=validated_name,
+                email=validated_email,
+                phoneNumber=validated_phoneNumber,
             )
         )
 
         if updated is None:
-            raise ResourceNotFoundError(f'Customer {validated_id} not found')
+            raise ResourceNotFoundError(f"Customer {validated_id} not found")
 
         return updated

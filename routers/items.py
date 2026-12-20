@@ -19,10 +19,9 @@ def list_items(
     service: ItemService = Depends(get_item_service),  # noqa: B008
 ) -> list[ItemDTO]:
     """List all products with optional quantity-in-stock filters."""
-    return service.list_items(quantity = quantity, 
-                              min_quantity = min_quantity, 
-                              max_quantity = max_quantity
-                              )
+    return service.list_items(
+        quantity=quantity, min_quantity=min_quantity, max_quantity=max_quantity
+    )
 
 
 @router.get("/{item_id}", response_model=ItemDTO, status_code=status.HTTP_200_OK)
@@ -31,7 +30,7 @@ def get_item(
     service: ItemService = Depends(get_item_service),  # noqa: B008
 ) -> ItemDTO:
     """Retrieve a single product by id."""
-    return service.get_item(item_id = item_id)
+    return service.get_item(item_id=item_id)
 
 
 @router.post("", response_model=ItemDTO, status_code=status.HTTP_201_CREATED)
@@ -40,7 +39,7 @@ def create_item(
     service: ItemService = Depends(get_item_service),  # noqa: B008
 ) -> ItemDTO:
     """Add a new product to inventory."""
-    return service.create_item(payload = payload)
+    return service.create_item(payload=payload)
 
 
 @router.put("/{item_id}", response_model=ItemDTO, status_code=status.HTTP_200_OK)
@@ -50,7 +49,7 @@ def update_item(
     service: ItemService = Depends(get_item_service),  # noqa: B008
 ) -> ItemDTO:
     """Update an existing product in inventory."""
-    return service.update_item(item_id = item_id, payload = payload)
+    return service.update_item(item_id=item_id, payload=payload)
 
 
 @router.delete("/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -59,5 +58,5 @@ def delete_item(
     service: ItemService = Depends(get_item_service),  # noqa: B008
 ) -> Response:
     """Delete a product from inventory."""
-    service.delete_item(item_id = item_id)
+    service.delete_item(item_id=item_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

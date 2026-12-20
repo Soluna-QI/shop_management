@@ -19,7 +19,7 @@ def validate_non_empty_text(value: str, field_name: str) -> str:
 def validate_identifier(value: str, field_name: str = "id") -> str:
     """Validate a custom or path identifier (non-empty, stripped, no '/')."""
     stripped = validate_non_empty_text(value, field_name)
-    if '/' in stripped:
+    if "/" in stripped:
         raise ShopValidationError(f"{field_name} must not contain '/'")
 
     return stripped
@@ -34,6 +34,7 @@ def validate_positive_price(value: float, field_name: str = "price") -> float:
         raise ShopValidationError(f"{field_name} must be greater than zero")
 
     return float(value)
+
 
 def validate_non_negative_quantity(value: int, field_name: str = "quantity") -> int:
     """Validate that stock quantity is an integer >= 0."""
@@ -89,6 +90,7 @@ def validate_email(value: str) -> str:
 
     return value.strip().lower()
 
+
 def validate_phone_number(value: str) -> str:
     """Validate a customer phone number."""
     if not isinstance(value, str):
@@ -98,7 +100,7 @@ def validate_phone_number(value: str) -> str:
         raise ShopValidationError("Phone number must not be empty")
 
     value = value.strip()
-    valid_chars = set("0123456789-+() ")     #+36 30 123 4567
+    valid_chars = set("0123456789-+() ")  # +36 30 123 4567
 
     if not all(char in valid_chars for char in value):
         raise ShopValidationError("Phone number contains invalid characters")
@@ -108,6 +110,7 @@ def validate_phone_number(value: str) -> str:
         raise ShopValidationError("Phone number must have between 7 and 20 digits")
 
     return value
+
 
 def validate_transaction_items(
     items: list[TransactionItemCreateDTO],
